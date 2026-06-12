@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RCM Voice of Customer Framework — Olu Adun</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --navy:    #1B3A6B;
+    --accent:  #2563EB;
+    --accent2: #3B82F6;
+    --gray:    #4B5563;
+    --lgray:   #F1F5F9;
+    --mgray:   #94A3B8;
+    --border:  #E2E8F0;
+    --white:   #FFFFFF;
+    --green:   #16A34A;
+    --amber:   #D97706;
+    --red:     #DC2626;
+    --p1bg:    #FEF2F2;
+    --p2bg:    #FFFBEB;
+    --p3bg:    #F0FDF4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #F8FAFC;
+    color: var(--gray);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    background-image: linear-gradient(135deg, #1B3A6B 0%, #0F2447 60%, #162040 100%);
+    color: white;
+    padding: 56px 0 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(37,99,235,0.15);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 10%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(37,99,235,0.08);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #93C5FD;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: white;
+    margin-bottom: 10px;
+  }
+  .hero h1 span { color: #60A5FA; }
+  .hero-sub {
+    font-size: 15px;
+    color: #CBD5E1;
+    margin-bottom: 28px;
+    max-width: 580px;
+    line-height: 1.65;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+  }
+  .hero-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563EB, #60A5FA);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 15px; color: white;
+    flex-shrink: 0;
+  }
+  .author-info strong { display: block; font-size: 14px; color: white; font-weight: 600; }
+  .author-info span { font-size: 12px; color: #94A3B8; }
+  .hero-links { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-link {
+    font-size: 12px; color: #93C5FD;
+    text-decoration: none;
+    font-family: 'IBM Plex Mono', monospace;
+    padding: 4px 10px;
+    border: 1px solid rgba(147,197,253,0.3);
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .hero-link:hover { background: rgba(147,197,253,0.1); color: white; }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 32px; }
+  .page { padding: 40px 0 60px; }
+
+  /* ── NAV TABS ── */
+  .tabs {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .tabs-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    gap: 0;
+  }
+  .tab-btn {
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--mgray);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--accent); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ── SECTIONS ── */
+  .section { margin-bottom: 36px; }
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .section-body {
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 740px;
+  }
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 8px 0 16px;
+  }
+
+  /* ── CONTEXT CARD ── */
+  .context-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 8px;
+  }
+  .context-card p { font-size: 14px; line-height: 1.7; color: var(--gray); }
+
+  /* ── PIPELINE ── */
+  .pipeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .pipeline-step {
+    background: white;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px 14px;
+    position: relative;
+  }
+  .pipeline-step::after {
+    content: '→';
+    position: absolute;
+    right: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent2);
+    font-weight: 700;
+    font-size: 16px;
+    z-index: 2;
+  }
+  .pipeline-step:last-child::after { display: none; }
+  .step-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .step-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .step-items { font-size: 12px; color: var(--gray); line-height: 1.6; }
+
+  /* ── TIER TABLE ── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin: 12px 0;
+  }
+  .data-table thead tr { background: var(--navy); }
+  .data-table thead th {
+    color: white;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 10px 12px;
+    text-align: left;
+  }
+  .data-table tbody tr:nth-child(even) { background: var(--lgray); }
+  .data-table tbody tr:hover { background: #EFF6FF; }
+  .data-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.55;
+    color: var(--gray);
+  }
+  .data-table td:first-child { font-weight: 600; color: var(--navy); }
+
+  /* ── METHODS GRID ── */
+  .methods-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 12px 0;
+  }
+  .method-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .method-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .method-icon {
+    width: 24px; height: 24px;
+    background: #EFF6FF;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .method-body { font-size: 12px; color: var(--gray); line-height: 1.6; margin-bottom: 8px; }
+  .method-output {
+    font-size: 11px;
+    color: var(--accent);
+    font-family: 'IBM Plex Mono', monospace;
+    background: #EFF6FF;
+    padding: 4px 8px;
+    border-radius: 4px;
+  }
+
+  /* ── SNAPSHOT TABLE ── */
+  .priority-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .p1 { background: var(--p1bg); color: var(--red); }
+  .p2 { background: var(--p2bg); color: var(--amber); }
+  .p3 { background: var(--p3bg); color: var(--green); }
+
+  .snapshot-table { width: 100%; border-collapse: collapse; font-size: 12.5px;
+    background: white; border-radius: 8px; overflow: hidden;
+    border: 1px solid var(--border); margin: 12px 0; }
+  .snapshot-table thead tr { background: var(--navy); }
+  .snapshot-table thead th {
+    color: white; font-weight: 600; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    padding: 10px 10px; text-align: left; white-space: nowrap;
+  }
+  .snapshot-table tbody tr:nth-child(even) { background: var(--lgray); }
+  .snapshot-table tbody tr:hover { background: #EFF6FF; transition: background 0.15s; }
+  .snapshot-table td {
+    padding: 10px 10px; border-bottom: 1px solid var(--border);
+    vertical-align: top; line-height: 1.55; color: var(--gray);
+  }
+  .snapshot-table td.product { font-weight: 700; color: var(--navy); white-space: nowrap; }
+  .snapshot-table td.impact { font-size: 12px; }
+  .snapshot-table td.action { font-size: 12px; color: var(--navy); font-weight: 500; }
+
+  /* ── SUMMARY BAR ── */
+  .summary-bar {
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-radius: 8px;
+    padding: 16px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    margin: 16px 0;
+  }
+  .summary-stat { text-align: center; }
+  .summary-stat .num {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    display: block;
+    line-height: 1.1;
+  }
+  .summary-stat .lbl { font-size: 11px; color: var(--mgray); margin-top: 2px; }
+  .summary-divider { width: 1px; height: 40px; background: #BFDBFE; }
+
+  /* ── CLOSING NOTE ── */
+  .closing-note {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-top: 8px;
+  }
+  .closing-note p { font-size: 14px; line-height: 1.75; color: var(--gray); }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--navy);
+    color: #94A3B8;
+    text-align: center;
+    padding: 24px 32px;
+    font-size: 13px;
+  }
+  .footer a { color: #93C5FD; text-decoration: none; }
+
+  /* ── PAGE VISIBILITY ── */
+  .page-content { display: none; }
+  .page-content.active { display: block; }
+
+  @media (max-width: 640px) {
+    .pipeline { grid-template-columns: 1fr 1fr; }
+    .pipeline-step::after { display: none; }
+    .hero-inner { padding: 0 20px; }
+    .container { padding: 0 20px; }
+    .tabs-inner { padding: 0 16px; gap: 0; overflow-x: auto; }
+    .hero-meta { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .snapshot-table { font-size: 11px; }
+    .snapshot-table thead th, .snapshot-table td { padding: 8px 7px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Revenue Cycle Management · Voice of Customer</div>
+    <h1>VOC Framework for <span>Payer-Facing</span><br>RCM Products</h1>
+    <p class="hero-sub">A structured approach to capturing, synthesizing, and acting on customer feedback across Claims Management, Clearinghouse Operations, and RCM Performance products — built specifically for SSI Group's product suite.</p>
+    <div class="hero-meta">
+      <div class="hero-author">
+        <div class="avatar">OA</div>
+        <div class="author-info">
+          <strong>Olu Adun</strong>
+          <span>Senior BA / Product Owner · Healthcare IT & Insurance</span>
+        </div>
+      </div>
+      <div class="hero-links">
+        <a href="mailto:oluadun10@gmail.com" class="hero-link">oluadun10@gmail.com</a>
+        <a href="https://linkedin.com/in/oluadun" class="hero-link" target="_blank">linkedin.com/in/oluadun</a>
+        <a href="tel:4788749657" class="hero-link">(478) 874-9657</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tabs-inner">
+    <button class="tab-btn active" onclick="showTab('framework', this)">VOC Framework</button>
+    <button class="tab-btn" onclick="showTab('snapshot', this)">Sprint VOC Snapshot</button>
+    <button class="tab-btn" onclick="showTab('about', this)">About This Work</button>
+  </div>
+</div>
+
+<!-- PAGE: FRAMEWORK -->
+<div class="page-content active" id="tab-framework">
+<div class="container page">
+
+  <!-- Context -->
+  <div class="section">
+    <div class="section-label">Why VOC matters here</div>
+    <div class="section-title">SSI Group connects 2,600+ payers across 50 states</div>
+    <div class="divider"></div>
+    <div class="context-card">
+      <p>The customers using Claims Director, Pre-Billing Eligibility, Denial Management, and RCM Performance Insights daily — billing managers, RCM directors, clearinghouse operators, and front-desk staff — hold the most actionable intelligence on where workflows break, where denials recur, and where product gaps cost providers revenue. A structured VOC program converts that intelligence into a prioritized, evidence-based backlog.</p>
+    </div>
+  </div>
+
+  <!-- Pipeline -->
+  <div class="section">
+    <div class="section-label">VOC → Backlog pipeline</div>
+    <div class="section-title">From feedback to sprint-ready story</div>
+    <div class="divider"></div>
+    <div class="pipeline">
+      <div class="pipeline-step">
+        <div class="step-num">01 / COLLECT</div>
+        <div class="step-title">Multi-channel inputs</div>
+        <div class="step-items">Support tickets<br>User interviews<br>NPS & in-app feedback<br>EDI error logs<br>QBR notes<br>Win/loss interviews</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-num">02 / SYNTHESIZE</div>
+        <div class="step-title">Cluster & tag</div>
+        <div class="step-items">Group by product area<br>Score by frequency<br>Map to revenue impact<br>AI-assisted tagging<br>Identify systemic vs. one-off</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-num">03 / PRIORITIZE</div>
+        <div class="step-title">Score & sequence</div>
+        <div class="step-items">Impact × Effort scoring<br>Strategic fit assessment<br>Regulatory risk flag<br>Engineering sizing<br>Backlog placement</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="step-num">04 / CLOSE LOOP</div>
+        <div class="step-title">Communicate back</div>
+        <div class="step-items">Tell customers what shipped<br>Share what's planned next<br>Document decisions made<br>Update affected accounts<br>Track NPS movement</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stakeholder tiers -->
+  <div class="section">
+    <div class="section-label">Stakeholder mapping</div>
+    <div class="section-title">VOC stakeholder tiers — SSI product context</div>
+    <div class="divider"></div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Tier</th>
+          <th>Stakeholder</th>
+          <th>SSI Product Touch Points</th>
+          <th>VOC Channel</th>
+          <th>Cadence</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1 — Primary</td>
+          <td>RCM Directors<br>Billing Managers</td>
+          <td>Claims Director, Denial Management, RCM Performance Insights</td>
+          <td>Quarterly business review, in-app feedback, NPS surveys</td>
+          <td>Quarterly</td>
+        </tr>
+        <tr>
+          <td>2 — Operational</td>
+          <td>Billers & Coders<br>Front-Desk Staff</td>
+          <td>Pre-Billing Eligibility (PBE), Claims Submission workflows</td>
+          <td>User interviews, support ticket analysis, session recordings</td>
+          <td>Monthly</td>
+        </tr>
+        <tr>
+          <td>3 — Strategic</td>
+          <td>CFOs<br>Health System VPs</td>
+          <td>Payment Insights, Revenue Forecasting, Payer Analytics</td>
+          <td>Executive advisory board, roadmap previews</td>
+          <td>Bi-annual</td>
+        </tr>
+        <tr>
+          <td>4 — Partner</td>
+          <td>Payer Contacts<br>Clearinghouse Ops</td>
+          <td>Payer connectivity, 835/837/275/276/277 EDI transaction flows</td>
+          <td>Joint workflow reviews, EDI error log analysis</td>
+          <td>As needed</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Collection methods -->
+  <div class="section">
+    <div class="section-label">Collection methods</div>
+    <div class="section-title">How VOC is gathered — applied to SSI products</div>
+    <div class="divider"></div>
+    <div class="methods-grid">
+      <div class="method-card">
+        <div class="method-title"><div class="method-icon">🎫</div> Support Ticket Analysis</div>
+        <div class="method-body">Tag and cluster tickets by product area (Claims Director, PBE, Denial Management) to surface recurring failure patterns and unmet needs across provider accounts.</div>
+        <div class="method-output">→ Top-10 pain point register by product</div>
+      </div>
+      <div class="method-card">
+        <div class="method-title"><div class="method-icon">🗣</div> Targeted User Interviews</div>
+        <div class="method-body">5–7 billers and RCM managers per quarter; structured around claim rejection workflows, denial resolution friction, and eligibility verification gaps.</div>
+        <div class="method-output">→ Journey maps, verbatim quotes, ranked friction points</div>
+      </div>
+      <div class="method-card">
+        <div class="method-title"><div class="method-icon">📊</div> In-App Feedback & NPS</div>
+        <div class="method-body">Triggered after key workflow completions — claim submission, denial appeal, eligibility check — scored and trended by SSI product module.</div>
+        <div class="method-output">→ NPS by module, sentiment trend, feature log</div>
+      </div>
+      <div class="method-card">
+        <div class="method-title"><div class="method-icon">🔌</div> EDI Error Log Review</div>
+        <div class="method-body">Analyze 835/837 rejection and remittance discrepancy patterns with clearinghouse and payer ops teams to identify systemic connectivity gaps.</div>
+        <div class="method-output">→ Connectivity gap report, payer-specific issue backlog</div>
+      </div>
+      <div class="method-card">
+        <div class="method-title"><div class="method-icon">📋</div> Quarterly Business Reviews</div>
+        <div class="method-body">Structured conversations with RCM leadership at health system clients — focused on unmet needs, roadmap feedback, and competitive commentary.</div>
+        <div class="method-output">→ Strategic input log, churn risk signals</div>
+      </div>
+      <div class="method-card">
+        <div class="method-title"><div class="method-icon">🏆</div> Win/Loss Interviews</div>
+        <div class="method-body">Interview churned clients and recent wins to understand competitive gaps and product strengths in Claims Management and Performance Insights.</div>
+        <div class="method-output">→ Competitive positioning inputs, retention levers</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- PAGE: SNAPSHOT -->
+<div class="page-content" id="tab-snapshot">
+<div class="container page">
+
+  <div class="section">
+    <div class="section-label">Illustrative example — Q3 2026</div>
+    <div class="section-title">Sprint VOC Snapshot · SSI Group</div>
+    <div class="divider"></div>
+    <p class="section-body">This is the recurring artifact delivered to product and executive leadership at the close of each sprint. It synthesizes customer feedback collected during the sprint, maps findings to SSI product areas, assigns priority, and recommends backlog actions. Findings below are illustrative but grounded in real SSI product workflows.</p>
+  </div>
+
+  <div class="summary-bar">
+    <div class="summary-stat"><span class="num">5</span><div class="lbl">Themes identified</div></div>
+    <div class="summary-divider"></div>
+    <div class="summary-stat"><span class="num" style="color:var(--red)">2</span><div class="lbl">P1 Critical</div></div>
+    <div class="summary-divider"></div>
+    <div class="summary-stat"><span class="num" style="color:var(--amber)">2</span><div class="lbl">P2 High</div></div>
+    <div class="summary-divider"></div>
+    <div class="summary-stat"><span class="num" style="color:var(--green)">1</span><div class="lbl">P3 Medium</div></div>
+    <div class="summary-divider"></div>
+    <div class="summary-stat"><span class="num">3</span><div class="lbl">Backlog items ready</div></div>
+    <div class="summary-divider"></div>
+    <div class="summary-stat"><span class="num">1</span><div class="lbl">Escalated to payer team</div></div>
+    <div class="summary-divider"></div>
+    <div class="summary-stat"><span class="num">1</span><div class="lbl">Resolved without eng</div></div>
+  </div>
+
+  <table class="snapshot-table">
+    <thead>
+      <tr>
+        <th>SSI Product</th>
+        <th>Customer Feedback Theme</th>
+        <th>Source</th>
+        <th>Business Impact</th>
+        <th>Priority</th>
+        <th>Recommended Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="product">Claims Director</td>
+        <td>837 rejections from Payer X not surfacing root cause in UI — billers resubmitting blind without knowing the fix</td>
+        <td>14 support tickets<br>3 user interviews</td>
+        <td class="impact">Avg 4-day delay per rejected claim; est. $180K/month in delayed reimbursements across 3 client accounts</td>
+        <td><span class="priority-badge p1">P1 Critical</span></td>
+        <td class="action">Add payer-specific rejection reason mapping to Claims Director UI; user story drafted and AC defined</td>
+      </tr>
+      <tr>
+        <td class="product">Pre-Billing Eligibility</td>
+        <td>Medicare Advantage eligibility check timing mismatch — returns stale data 6–12 hours before date of service</td>
+        <td>7 NPS verbatims<br>2 billing mgr interviews</td>
+        <td class="impact">Front-desk staff running manual eligibility checks as workaround — 45 min/day lost per site across 8 locations</td>
+        <td><span class="priority-badge p1">P1 Critical</span></td>
+        <td class="action">Investigate payer API refresh frequency; escalate to payer connectivity team with timeline ask</td>
+      </tr>
+      <tr>
+        <td class="product">Denial Management</td>
+        <td>Denial appeal workflow requires 4 manual steps — billers want automation for repeat denial types</td>
+        <td>11 in-app feedback<br>6 support tickets</td>
+        <td class="impact">Est. 2.5 hrs/week per biller on repeat appeals; moderate churn risk signal from 2 accounts at renewal</td>
+        <td><span class="priority-badge p2">P2 High</span></td>
+        <td class="action">Scope automation rules engine for top-5 repeat denial types; add to Q4 roadmap for eng sizing</td>
+      </tr>
+      <tr>
+        <td class="product">RCM Performance Insights</td>
+        <td>Payment Insights forecast dashboard not exportable to Excel — finance teams blocked from monthly board reporting</td>
+        <td>4 QBR clients<br>(health system finance)</td>
+        <td class="impact">4 health system finance teams using workarounds; raised as contract renewal friction by 2 accounts</td>
+        <td><span class="priority-badge p2">P2 High</span></td>
+        <td class="action">Add CSV/Excel export to Payment Insights; confirmed 1-sprint effort with engineering</td>
+      </tr>
+      <tr>
+        <td class="product">Clearinghouse / EDI</td>
+        <td>835 remittance files from 2 payers arriving with non-standard segment delimiters — causing downstream parse failures</td>
+        <td>EDI error log review<br>Payer ops call</td>
+        <td class="impact">Affects 3 provider clients; remittance posting delayed 2–3 days per affected payer per cycle</td>
+        <td><span class="priority-badge p3">P3 Medium</span></td>
+        <td class="action">Document payer-specific delimiter variants; update parser config — no eng effort required, resolved in sprint</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+</div>
+
+<!-- PAGE: ABOUT -->
+<div class="page-content" id="tab-about">
+<div class="container page">
+
+  <div class="section">
+    <div class="section-label">Context & background</div>
+    <div class="section-title">Why I built this</div>
+    <div class="divider"></div>
+    <div class="closing-note">
+      <p>This framework is built specifically around SSI Group's product suite and customer base — not a generic VOC template. The stakeholder tiers, collection methods, and snapshot findings are grounded in SSI's actual products: Claims Director, Pre-Billing Eligibility (PBE), Denial Management, RCM Performance Insights, and the clearinghouse/EDI infrastructure connecting 2,600+ payers.</p>
+      <br>
+      <p>At Ochsner Health I applied VOC principles directly to Epic EHR revenue cycle workflows — capturing provider and billing feedback across Epic Resolute (Hospital and Professional Billing), Prelude (Patient Access/Eligibility), and Tapestry (Payer/Managed Care), mapping it to EDI and clearinghouse pain points with Waystar and Experian Health, and translating findings into prioritized backlog items. I'd bring that same domain-grounded approach to SSI's payer connectivity and RCM product portfolio.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">My background</div>
+    <div class="section-title">Relevant experience at a glance</div>
+    <div class="divider"></div>
+    <table class="data-table">
+      <thead>
+        <tr><th>Area</th><th>Experience</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Epic EHR</td>
+          <td>Resolute (Hospital & Professional Billing), Prelude (Patient Access/Eligibility), Tapestry (Payer/Managed Care) — hands-on requirements and user stories at Ochsner Health</td>
+        </tr>
+        <tr>
+          <td>EDI / Clearinghouse</td>
+          <td>837, 835, 275, 276/277 transaction sets; clearinghouse integrations with Waystar and Experian Health inside Epic Resolute; provider-to-payer data flow mapping</td>
+        </tr>
+        <tr>
+          <td>Insurance Infrastructure</td>
+          <td>Policy management pipelines, claims infrastructure, provider-to-payer connectivity at State Farm (enterprise platform layer, SAFe Agile, 50+ person org)</td>
+        </tr>
+        <tr>
+          <td>Product Delivery</td>
+          <td>7+ years end-to-end: PRD → launch → post-launch iteration. Reduced sprint carryover 27%, defect re-opens 32%. CSPO · CSM · Lean Six Sigma Green Belt</td>
+        </tr>
+        <tr>
+          <td>AI-Assisted Delivery</td>
+          <td>Prompt engineering for requirements generation, adversarial AC testing, regulatory gap analysis, and stakeholder communication — Claude (Anthropic), ChatGPT, Copilot</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Get in touch</div>
+    <div class="section-title">Open to conversation</div>
+    <div class="divider"></div>
+    <div class="context-card">
+      <p>I'm actively exploring Senior BA and Product Owner roles in Healthcare IT, RCM platforms, and regulated financial services — remote or hybrid. If you're evaluating this work as part of a hiring process, I'd welcome a conversation.</p>
+      <br>
+      <p><strong>Olu Adun</strong> · <a href="mailto:oluadun10@gmail.com" style="color:var(--accent)">oluadun10@gmail.com</a> · <a href="tel:4788749657" style="color:var(--accent)">(478) 874-9657</a> · <a href="https://linkedin.com/in/oluadun" style="color:var(--accent)" target="_blank">linkedin.com/in/oluadun</a></p>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  Olu Adun · Senior Business Analyst & Product Owner · Healthcare IT & Insurance ·
+  <a href="mailto:oluadun10@gmail.com">oluadun10@gmail.com</a> ·
+  <a href="https://linkedin.com/in/oluadun" target="_blank">linkedin.com/in/oluadun</a>
+</div>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
